@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title description">
+  <title id="title">ShiftLens component architecture</title>
+  <desc id="description">The laptop webcam sends device video to the browser. A Next.js server forwards API calls to FastAPI. A network camera worker receives RTSP or HTTP video and prepares previews. The attendance scanner uses an OpenCV CPU face engine with YuNet, optional MiniFASNetV2 liveness, and SFace. FastAPI and the recognition components use a local SQLite database.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #142a3d; }
+      .title { font-size: 44px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #4c6577; }
+      .boundary-label { font-size: 15px; font-weight: 700; letter-spacing: 1.7px; fill: #4c6577; }
+      .group-title { font-size: 21px; font-weight: 700; }
+      .node-title { font-size: 23px; font-weight: 700; }
+      .body { font-size: 18px; fill: #405a6e; }
+      .meta { font-size: 16px; fill: #526a7c; }
+      .model-name { font-size: 17px; font-weight: 700; fill: #154f45; }
+      .model-role { font-size: 16px; fill: #285f54; }
+      .edge-label { font-size: 15px; font-weight: 600; fill: #4a6275; }
+      .edge { fill: none; stroke: #557286; stroke-width: 2.15; stroke-linejoin: round; stroke-linecap: round; }
+      .preview { stroke: #087567; stroke-dasharray: 6 5; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#557286"/>
+    </marker>
+    <marker id="preview-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#087567"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="920" fill="#ffffff"/>
+  <rect x="56" y="40" width="6" height="67" rx="3" fill="#087567"/>
+  <text x="77" y="74" class="title">ShiftLens component architecture</text>
+  <text x="79" y="105" class="subtitle">Local face recognition and employee attendance</text>
+
+  <text x="56" y="188" class="boundary-label">CAMERA SOURCES</text>
+  <rect x="356" y="151" width="1188" height="703" rx="19" fill="#ffffff" stroke="#b9c9d4" stroke-width="1.5"/>
+  <text x="383" y="188" class="boundary-label">LOCAL WINDOWS APPLICATION</text>
+
+  <g id="web-layer">
+    <rect x="382" y="211" width="351" height="495" rx="13" fill="#f5f9fc" stroke="#d1e0ea" stroke-width="1.3"/>
+    <text x="408" y="250" class="group-title">Browser and web server</text>
+  </g>
+  <g id="backend-layer">
+    <rect x="772" y="211" width="745" height="617" rx="13" fill="#f7f9fb" stroke="#d1dfe7" stroke-width="1.3"/>
+    <text x="796" y="250" class="group-title">Python backend</text>
+    <text x="1491" y="249" text-anchor="end" class="meta">127.0.0.1:8000</text>
+  </g>
+
+  <g id="connections">
+    <path class="edge" d="M 288 358 H 408" marker-end="url(#arrow)"/>
+    <rect x="298" y="328" width="100" height="21" rx="4" fill="#ffffff"/>
+    <text x="348" y="344" text-anchor="middle" class="edge-label">Device video</text>
+
+    <path class="edge" d="M 558 460 V 533" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="573" y="502" class="edge-label">UI and API requests</text>
+
+    <path class="edge" d="M 708 578 H 751 V 370 H 796" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+    <path class="edge" d="M 1104 353 H 1174" marker-end="url(#arrow)"/>
+    <text x="1139" y="340" text-anchor="middle" class="edge-label">Samples</text>
+
+    <path class="edge" d="M 933 430 V 491" marker-end="url(#arrow)"/>
+    <text x="948" y="468" class="edge-label">Webcam frames</text>
+
+    <path class="edge" d="M 288 745 H 796" marker-end="url(#arrow)"/>
+    <text x="517" y="730" text-anchor="middle" class="edge-label">RTSP(S) or HTTP(S) video</text>
+
+    <path class="edge" d="M 933 684 V 618" marker-end="url(#arrow)"/>
+    <text x="948" y="658" class="edge-label">Decoded frames</text>
+
+    <path class="edge preview" d="M 796 711 H 784 V 405 H 796" marker-start="url(#preview-arrow)" marker-end="url(#preview-arrow)"/>
+
+    <path class="edge" d="M 1104 506 H 1174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="1139" y="493" text-anchor="middle" class="edge-label">Matches</text>
+
+    <path class="edge" d="M 1332 524 V 684" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="1347" y="606" class="edge-label">Face embeddings</text>
+
+    <path class="edge" d="M 1104 564 H 1141 V 748 H 1174" marker-end="url(#arrow)"/>
+    <text x="1156" y="647" class="edge-label">Attendance writes</text>
+
+    <path class="edge" d="M 1021 286 V 270 H 1504 V 775 H 1490" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="1253" y="260" text-anchor="middle" class="edge-label">Attendance queries and saved settings</text>
+  </g>
+
+  <g id="laptop-webcam">
+    <rect x="56" y="306" width="232" height="104" rx="11" fill="#f4f7fa" stroke="#b9c9d4" stroke-width="1.5"/>
+    <text x="76" y="348" class="node-title">Laptop webcam</text>
+    <text x="76" y="378" class="body">Local RGB camera</text>
+  </g>
+  <g id="network-camera">
+    <rect x="56" y="693" width="232" height="104" rx="11" fill="#f4f7fa" stroke="#b9c9d4" stroke-width="1.5"/>
+    <text x="76" y="736" class="node-title">Network camera</text>
+    <text x="76" y="766" class="body">Configurable stream</text>
+  </g>
+
+  <g id="browser-ui">
+    <rect x="408" y="284" width="300" height="176" rx="11" fill="#ffffff" stroke="#a9bfd2" stroke-width="1.5"/>
+    <text x="429" y="320" class="node-title">Browser UI</text>
+    <text x="429" y="355" class="body">Attendance dashboard</text>
+    <text x="429" y="382" class="body">Employee enrollment</text>
+    <text x="429" y="409" class="body">Camera monitor</text>
+    <text x="429" y="435" class="body">Liveness switch</text>
+  </g>
+  <g id="nextjs-server">
+    <rect x="408" y="533" width="300" height="141" rx="11" fill="#ffffff" stroke="#a9bfd2" stroke-width="1.5"/>
+    <text x="429" y="569" class="node-title">Next.js server</text>
+    <text x="429" y="597" class="meta">TypeScript · 127.0.0.1:3000</text>
+    <text x="429" y="637" class="body">Hosts UI and forwards /api</text>
+  </g>
+
+  <g id="fastapi">
+    <rect x="796" y="286" width="308" height="144" rx="11" fill="#ffffff" stroke="#b5c7d4" stroke-width="1.5"/>
+    <text x="816" y="323" class="node-title">FastAPI</text>
+    <text x="816" y="356" class="body">Enrollment, attendance, settings</text>
+    <text x="816" y="384" class="body">Webcam JPEG scans</text>
+    <text x="816" y="411" class="body">Network MJPEG preview</text>
+  </g>
+  <g id="attendance-scanner">
+    <rect x="796" y="491" width="308" height="127" rx="11" fill="#ffffff" stroke="#b5c7d4" stroke-width="1.5"/>
+    <text x="816" y="532" class="node-title">Attendance scanner</text>
+    <text x="816" y="564" class="body">Confirms consecutive matches</text>
+    <text x="816" y="591" class="body">Records check-in and check-out</text>
+  </g>
+  <g id="network-camera-worker">
+    <rect x="796" y="684" width="308" height="124" rx="11" fill="#ffffff" stroke="#b5c7d4" stroke-width="1.5"/>
+    <text x="816" y="725" class="node-title">Network camera worker</text>
+    <text x="816" y="757" class="body">OpenCV with FFmpeg</text>
+    <text x="816" y="784" class="body">Decodes video, prepares preview</text>
+  </g>
+  <g id="opencv-face-engine">
+    <rect x="1174" y="286" width="316" height="238" rx="11" fill="#eaf7f3" stroke="#86b9ac" stroke-width="1.5"/>
+    <text x="1195" y="325" class="node-title">OpenCV face engine</text>
+    <text x="1195" y="353" class="meta">CPU inference</text>
+    <rect x="1195" y="370" width="274" height="36" rx="7" fill="#ffffff"/>
+    <rect x="1195" y="413" width="274" height="36" rx="7" fill="#ffffff"/>
+    <rect x="1195" y="456" width="274" height="36" rx="7" fill="#ffffff"/>
+    <text x="1207" y="394" class="model-name">YuNet</text>
+    <text x="1457" y="394" text-anchor="end" class="model-role">Face detection</text>
+    <text x="1207" y="437" class="model-name">MiniFASNetV2</text>
+    <text x="1457" y="437" text-anchor="end" class="model-role">Optional liveness</text>
+    <text x="1207" y="480" class="model-name">SFace</text>
+    <text x="1457" y="480" text-anchor="end" class="model-role">Identity matching</text>
+  </g>
+  <g id="sqlite">
+    <rect x="1174" y="684" width="316" height="124" rx="11" fill="#f6f3fb" stroke="#b4a9cb" stroke-width="1.5"/>
+    <ellipse cx="1209" cy="714" rx="13" ry="5" fill="#ffffff" stroke="#79699b" stroke-width="1.6"/>
+    <path d="M 1196 714 V 730 C 1196 737 1222 737 1222 730 V 714 M 1196 722 C 1196 729 1222 729 1222 722" fill="none" stroke="#79699b" stroke-width="1.6"/>
+    <text x="1233" y="729" class="node-title">SQLite</text>
+    <text x="1195" y="759" class="body">Employees and face embeddings</text>
+    <text x="1195" y="786" class="body">Attendance and saved settings</text>
+  </g>
+
+  <path class="edge preview" d="M 357 887 H 405" marker-start="url(#preview-arrow)" marker-end="url(#preview-arrow)"/>
+  <text x="418" y="893" class="edge-label">Camera controls and MJPEG preview</text>
+</svg>
