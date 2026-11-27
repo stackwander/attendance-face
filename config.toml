@@ -1,0 +1,24 @@
+[attendance]
+timezone = "Asia/Karachi"
+
+[recognition]
+threads = 2
+frame_width = 640
+scan_interval_ms = 650
+confirm_frames = 3
+match_threshold = 0.47
+match_margin = 0.05
+opposite_event_cooldown_seconds = 5
+
+[liveness]
+# Dashboard changes override this initial setting.
+enabled = false
+threshold = 0.75
+
+[camera]
+# These are the defaults before a camera is saved in the dashboard.
+url = ""
+label = "Entrance camera"
+direction = "in"
+preview_fps = 10
+auto_start = false

@@ -1,0 +1,34 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded model weights (fetch with scripts/get-models.py)
+/models/
+*.onnx
+*.pt
+*.pth
+*.weights
+
+# Local attendance database and runtime data (may contain biometric templates)
+/data/
+
+# JavaScript dependencies and build output
+/node_modules/
+/.next/
+/out/
+/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local caches, logs, and editor files
+/.cache/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

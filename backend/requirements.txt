@@ -1,0 +1,6 @@
+fastapi==0.165.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pydantic==2.14.4
+tzdata==2026.6
+uvicorn==0.54.0
