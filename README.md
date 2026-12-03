@@ -9,6 +9,12 @@
 
 ShiftLens is a local employee attendance demo. The dashboard shows each employee’s ID, time in, time out, total hours, and current In or Out status. A laptop webcam supports enrollment and attendance testing. A configurable network camera can monitor an entrance.
 
+## ⚙️ Technical Description
+
+ShiftLens is a local face-recognition attendance system with two parts: a Next.js 16 / React 19 TypeScript dashboard, and a FastAPI backend that the dashboard reaches through an `/api` proxy that only accepts requests from localhost. The backend runs OpenCV inference on the CPU, using YuNet to detect faces and SFace to turn them into embeddings, and it counts a face as a match only when the similarity score is at least 0.47 and beats the next-closest employee by at least 0.05. Frames come from the browser webcam or from an RTSP or HTTP(S) network camera, which a background Python worker decodes and also serves as an MJPEG preview; an event is recorded only after three matching frames in a row, and an optional MiniFASNetV2 liveness check guards against spoofing. Employees, face embeddings, attendance sessions and settings are stored in a local SQLite database, and each day's time in, time out and total hours are worked out in the office timezone, even when an employee checks in and out several times a day.
+
+---
+
 ## 🎬 Demo
 
 The **Demo feed** displays a sample lobby preview and fictional attendance records. You can explore the dashboard without camera access, then enroll a volunteer and try live check-in and check-out with the laptop webcam.
